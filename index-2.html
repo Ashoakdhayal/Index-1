@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कृषि पर्यवेक्षक भर्ती पेपर 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF6B00;--deep:#E85D00;--green:#006B3C;--dgreen:#004D2B;
+  --gold:#D4AF37;--lgold:#F5E6A3;--cream:#FFF8EE;--dark:#1A0A00;
+  --text:#2C1500;--ok:#1B7A3E;--no:#C0392B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Noto Sans Devanagari',Mangal,Kokila,Arial,sans-serif;
+  background:var(--cream);color:var(--text);min-height:100vh;
+  position:relative;overflow-x:hidden
+}
+body::before{
+  content:"RAJASTHAN OLD PAPER";
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-35deg);
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-size:70px;font-weight:700;
+  color:rgba(255,107,0,0.055);
+  white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:8px
+}
+.wrap{max-width:900px;margin:0 auto;padding:14px;position:relative;z-index:1}
+
+/* HEADER */
+.hdr{
+  background:linear-gradient(135deg,var(--saffron) 0%,var(--deep) 45%,#8B1A00 100%);
+  border-radius:16px;padding:26px 22px 18px;text-align:center;
+  margin-bottom:18px;border:2px solid var(--gold);
+  box-shadow:0 8px 32px rgba(255,107,0,0.3);position:relative;overflow:hidden
+}
+.hdr::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.badge{
+  display:inline-block;background:var(--gold);color:var(--dark);
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  padding:4px 16px;border-radius:20px;margin-bottom:10px;text-transform:uppercase
+}
+.hdr h1{font-size:clamp(15px,4vw,23px);font-weight:800;color:#fff;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,0.3);margin-bottom:5px}
+.hdr p{color:var(--lgold);font-size:13px}
+.stripe{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:14px}
+.stripe div:nth-child(1){flex:1;background:#FF6B00}
+.stripe div:nth-child(2){flex:1;background:#fff}
+.stripe div:nth-child(3){flex:1;background:#006B3C}
+
+/* JOIN */
+.join{
+  background:linear-gradient(135deg,var(--green),var(--dgreen));
+  border-radius:14px;padding:16px 18px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 6px 20px rgba(0,107,60,0.22)
+}
+.join h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:3px}
+.join p{color:rgba(255,255,255,0.8);font-size:11px}
+.btn-join{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 18px;background:var(--gold);color:var(--dark);
+  text-decoration:none;border-radius:8px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;
+  font-size:13px;font-weight:700;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(212,175,55,0.35);transition:all .2s
+}
+.btn-join:hover{background:#E5C84A;transform:translateY(-1px)}
+
+/* NAME CARD */
+.name-card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;border:1.5px solid var(--gold);box-shadow:0 4px 14px rgba(212,175,55,0.12)}
+.name-card h3{font-size:14px;font-weight:700;color:var(--saffron);margin-bottom:12px}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{
+  flex:1;min-width:180px;padding:10px 14px;
+  border:2px solid #E5D5B0;border-radius:8px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:14px;
+  color:var(--text);background:var(--cream);outline:none;transition:border-color .2s
+}
+.name-row input:focus{border-color:var(--saffron)}
+.btn-start{
+  padding:10px 22px;background:linear-gradient(135deg,var(--saffron),var(--deep));
+  color:#fff;border:none;border-radius:8px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 12px rgba(255,107,0,0.28);transition:all .2s
+}
+.btn-start:hover{transform:translateY(-1px)}
+
+/* INFO STRIP */
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ibox{background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:12px;text-align:center}
+.ibox .v{font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;font-size:26px;font-weight:700;color:var(--saffron)}
+.ibox .l{font-size:11px;color:#888;margin-top:2px}
+
+/* TIMER */
+.timer-bar{
+  background:#fff;border:1.5px solid var(--gold);border-radius:10px;
+  padding:12px 16px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 2px 8px rgba(212,175,55,0.1)
+}
+.tdisp{
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-size:30px;font-weight:700;color:var(--green);letter-spacing:2px
+}
+.tdisp.warn{color:var(--no);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.tl{font-size:11px;color:#888}
+.pwrap{flex:1;margin:0 14px}
+.pbar{height:8px;background:#EEE;border-radius:4px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--green),var(--saffron));border-radius:4px;transition:width 1s linear}
+.ptxt{font-size:11px;color:#888;margin-top:4px;text-align:right}
+
+/* QUESTION CARD */
+.qcard{
+  background:#fff;border-radius:14px;padding:18px;margin-bottom:12px;
+  border:1.5px solid #E5D5B0;box-shadow:0 3px 12px rgba(0,0,0,0.05);
+  position:relative;overflow:hidden
+}
+.qcard::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--saffron),var(--gold));border-radius:4px 0 0 4px
+}
+.qhdr{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.qnum{
+  background:linear-gradient(135deg,var(--saffron),var(--deep));color:#fff;
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px;
+  white-space:nowrap;flex-shrink:0;margin-top:2px
+}
+.qtxt{font-size:14px;font-weight:600;line-height:1.6;color:var(--text)}
+.qsub{
+  font-size:12px;color:#555;margin:4px 0 10px;line-height:1.6;
+  border-left:2px solid var(--lgold);padding-left:8px
+}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:580px){.opts{grid-template-columns:1fr}}
+.obtn{
+  display:flex;align-items:flex-start;gap:8px;padding:9px 11px;
+  border:2px solid #E8D8B0;border-radius:8px;background:var(--cream);
+  cursor:pointer;text-align:left;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:13px;
+  color:var(--text);line-height:1.4;transition:all .18s;width:100%
+}
+.obtn:hover:not(:disabled){border-color:var(--saffron);background:#FFF3E8;transform:translateX(2px)}
+.obtn.sel{border-color:var(--saffron);background:#FFF3E8}
+.obtn.ok{border-color:var(--ok);background:#E8F5EE;color:var(--ok);font-weight:600}
+.obtn.no{border-color:var(--no);background:#FDEAEA;color:var(--no)}
+.obtn:disabled{cursor:not-allowed}
+.olbl{
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-weight:700;font-size:14px;min-width:18px;color:var(--saffron);flex-shrink:0
+}
+.obtn.ok .olbl{color:var(--ok)}
+.obtn.no .olbl{color:var(--no)}
+
+/* SOLUTION */
+.solbox{
+  display:none;margin-top:10px;padding:11px 13px;
+  background:linear-gradient(135deg,#F0FFF6,#E8F8EE);
+  border:1.5px solid #A8DFC0;border-radius:8px;
+  font-size:12.5px;color:#1B4D2E;line-height:1.65
+}
+.solbox.show{display:block}
+.solhdr{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--ok);margin-bottom:6px}
+
+/* SUBMIT */
+.sub-sec{
+  background:#fff;border-radius:14px;padding:18px;border:1.5px solid var(--gold);
+  text-align:center;margin-bottom:18px;box-shadow:0 4px 14px rgba(212,175,55,0.12)
+}
+.btn-sub{
+  padding:13px 44px;background:linear-gradient(135deg,var(--green),var(--dgreen));
+  color:#fff;border:none;border-radius:10px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,107,60,0.28);transition:all .2s
+}
+.btn-sub:hover{transform:translateY(-2px)}
+.btn-sub:disabled{background:#999;cursor:not-allowed;transform:none}
+
+/* RESULT */
+.res-card{
+  background:#fff;border-radius:16px;padding:26px;margin-bottom:18px;
+  border:2px solid var(--gold);box-shadow:0 8px 30px rgba(212,175,55,0.18);
+  text-align:center;position:relative;overflow:hidden
+}
+.res-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--saffron),var(--gold),var(--green))
+}
+.rname{font-size:20px;font-weight:800;color:var(--saffron);margin-bottom:5px}
+.rbig{
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  font-size:62px;font-weight:700;color:var(--green);line-height:1;margin:10px 0
+}
+.roft{font-size:15px;color:#888}
+.rgrade{display:inline-block;padding:5px 18px;border-radius:20px;font-size:17px;font-weight:700;margin:10px 0}
+.rstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.sbox{padding:11px;border-radius:10px;font-weight:600}
+.sbox.c{background:#E8F5EE;color:var(--ok)}
+.sbox.w{background:#FDEAEA;color:var(--no)}
+.sbox.u{background:#F0F0F0;color:#666}
+.sbox .bg{font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;font-size:30px;font-weight:700;display:block}
+.sbox .sm{font-size:11px}
+.rank-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--gold),#B8960C);color:var(--dark);
+  padding:7px 18px;border-radius:20px;
+  font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;font-size:17px;font-weight:700;margin-top:6px
+}
+
+/* LEADERBOARD */
+.lb{background:#fff;border-radius:14px;padding:18px;margin-bottom:18px;border:1.5px solid var(--gold)}
+.lb h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px}
+.lbrow{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;
+  border-radius:8px;margin-bottom:7px;background:var(--cream);
+  border:1px solid #E5D5B0
+}
+.lbrow.cur{background:#FFF3E8;border-color:var(--saffron)}
+.lbrk{font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;font-size:20px;font-weight:700;min-width:34px;text-align:center}
+.lbrk.g{color:#D4AF37}.lbrk.s{color:#A8A8A8}.lbrk.b{color:#CD7F32}.lbrk.o{color:#888}
+.lbnm{flex:1;font-weight:600;font-size:13px}
+.lbsc{font-family:'Rajdhani','Arial Narrow',Arial,sans-serif;font-size:17px;font-weight:700;color:var(--saffron)}
+.lbpct{font-size:10px;color:#888}
+
+/* BUTTONS */
+.btn-sol{
+  padding:11px 26px;background:linear-gradient(135deg,var(--saffron),var(--deep));
+  color:#fff;border:none;border-radius:10px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 13px rgba(255,107,0,0.28);transition:all .2s;margin:5px
+}
+.btn-sol:hover{transform:translateY(-1px)}
+.btn-re{
+  padding:11px 26px;background:#fff;color:var(--text);
+  border:2px solid var(--gold);border-radius:10px;
+  font-family:'Noto Sans Devanagari',Arial,sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;margin:5px
+}
+.btn-re:hover{background:var(--cream)}
+
+/* FOOTER */
+.foot{text-align:center;padding:14px;font-size:11px;color:#aaa}
+
+/* PAGE VISIBILITY */
+#pg-start{}
+#pg-test{display:none}
+#pg-result{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="badge">📜 RAJASTHAN OLD PAPER</div>
+    <h1>🌾 कृषि पर्यवेक्षक भर्ती पेपर 2026</h1>
+    <p>विशेष राजस्थान के टॉपिक &nbsp;|&nbsp; 26 प्रश्न &nbsp;|&nbsp; 30 मिनट</p>
+    <div class="stripe"><div></div><div></div><div></div></div>
+  </div>
+
+  <!-- JOIN TOP -->
+  <div class="join">
+    <div>
+      <h4>📱 हमारा ऐप डाउनलोड करें — FREE Mock Tests!</h4>
+      <p>राजस्थान की सभी परीक्षाओं के लिए एक ही ऐप</p>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=co.griffin.qpxbh" target="_blank" class="btn-join">▶ JOIN NOW</a>
+  </div>
+
+  <!-- START PAGE -->
+  <div id="pg-start">
+    <div class="name-card">
+      <h3>👤 अपना नाम दर्ज करें</h3>
+      <div class="name-row">
+        <input type="text" id="sName" placeholder="जैसे: Ramesh Meena" maxlength="40"/>
+        <button class="btn-start" onclick="startTest()">परीक्षा शुरू करें →</button>
+      </div>
+    </div>
+    <div class="info-strip">
+      <div class="ibox"><div class="v">26</div><div class="l">प्रश्न</div></div>
+      <div class="ibox"><div class="v">30</div><div class="l">मिनट</div></div>
+      <div class="ibox"><div class="v">4</div><div class="l">विकल्प</div></div>
+    </div>
+    <div class="qcard" style="text-align:center;padding:18px">
+      <p style="font-size:13px;color:#666;line-height:1.9">
+        📌 यह टेस्ट <b>कृषि पर्यवेक्षक भर्ती 2026</b> के पैटर्न पर आधारित है<br>
+        ✅ सभी प्रश्न <b>Old Paper</b> से लिए गए हैं<br>
+        💡 सबमिट के बाद <b>Solutions</b> देख सकते हैं<br>
+        🏆 अपनी <b>Rank</b> जानें
+      </p>
+    </div>
+  </div>
+
+  <!-- TEST PAGE -->
+  <div id="pg-test">
+    <div class="timer-bar">
+      <div>
+        <div class="tl">शेष समय</div>
+        <div class="tdisp" id="tDisp">30:00</div>
+      </div>
+      <div class="pwrap">
+        <div class="pbar"><div class="pfill" id="pFill" style="width:100%"></div></div>
+        <div class="ptxt" id="pTxt">0 / 26 उत्तर दिए</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tl" id="tName" style="color:var(--saffron);font-weight:700;font-size:13px"></div>
+        <div class="tl">परीक्षार्थी</div>
+      </div>
+    </div>
+    <div id="qWrap"></div>
+    <div class="sub-sec">
+      <p style="font-size:12px;color:#888;margin-bottom:12px">सभी प्रश्नों का उत्तर दें फिर सबमिट करें</p>
+      <button class="btn-sub" id="subBtn" onclick="submitTest()">📊 परीक्षा सबमिट करें</button>
+    </div>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div id="pg-result">
+    <div class="res-card">
+      <div class="rname" id="rName"></div>
+      <div style="color:#888;font-size:12px">आपका स्कोर</div>
+      <div class="rbig" id="rScore">0</div>
+      <div class="roft">/ 26 प्रश्न</div>
+      <div class="rgrade" id="rGrade"></div>
+      <div class="rstats">
+        <div class="sbox c"><span class="bg" id="rC">0</span><span class="sm">✅ सही</span></div>
+        <div class="sbox w"><span class="bg" id="rW">0</span><span class="sm">❌ गलत</span></div>
+        <div class="sbox u"><span class="bg" id="rS">0</span><span class="sm">⬜ अनुत्तरित</span></div>
+      </div>
+      <div class="rank-badge" id="rRank">🏆 रैंक: —</div>
+      <br><br>
+      <button class="btn-sol" onclick="showSolutions()">🔍 Solutions देखें</button>
+      <button class="btn-re" onclick="restartTest()">🔄 दोबारा दें</button>
+    </div>
+
+    <div class="lb" id="lbBox" style="display:none">
+      <h3>🏆 लीडरबोर्ड (Top Rankers)</h3>
+      <div id="lbList"></div>
+    </div>
+
+    <div id="solArea" style="display:none">
+      <h3 style="margin-bottom:12px;font-size:15px;font-weight:700;color:var(--text)">📋 सभी प्रश्नों के उत्तर व व्याख्या</h3>
+      <div id="solWrap"></div>
+    </div>
+  </div>
+
+  <!-- JOIN BOTTOM -->
+  <div class="join">
+    <div>
+      <h4>🎯 ज़्यादा Practice करें — App पर FREE!</h4>
+      <p>Daily Mock Tests • Previous Year Papers • Current Affairs</p>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=co.griffin.qpxbh" target="_blank" class="btn-join">▶ Download App</a>
+  </div>
+
+  <div class="foot">© 2026 Rajasthan Old Paper | कृषि पर्यवेक्षक भर्ती विशेष</div>
+</div>
+
+<script>
+var questions=[
+  {num:4,text:"सूची-I को सूची-II से सुमेलित करें :",sub:"सूची-I: (a) खो  (b) बैराठ  (c) देवगढ़ पहाड़ी  (d) रिसा पोक\nसूची-II: (i) अलवर  (ii) जयपुर  (iii) भीलवाड़ा  (iv) जालोर",opts:["(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)","(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)","(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)","(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"],ans:0,sol:"खो – जयपुर, बैराठ – जयपुर (अब कोटपूतली-बहरोड़), देवगढ़ – भीलवाड़ा, रिसा पोक – जालोर।"},
+  {num:5,text:"अभिकथन A : संरक्षण आरक्षीत क्षेत्र भूपरिदृश्य, वनस्पति, प्राणि और पर्यावास के संरक्षण के लिए घोषित किए जाते हैं।",sub:"कारण R : मुहाना, रतनगढ़ और अजमेर में शहरी वन बाग विकसित करने की एक योजना है।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:2,sol:"A बिल्कुल सही है। R भी शहरी वन बाग योजना के संदर्भ में सही है, किन्तु R, A का सही कारण स्पष्ट नहीं करता — अतः (C)।"},
+  {num:9,text:"कौन सी झील अपवाहन के कारण निर्मित 'प्लाया' झील का उदाहरण है ?",sub:"",opts:["सांभर","लूणकरणसर","डीडवाना","पचपदरा"],ans:2,sol:"पवन के अपवाहन (deflation) से बने गर्तों में जल भरने से Playa झीलें बनती हैं। डीडवाना इसका प्रमुख उदाहरण है।"},
+  {num:11,text:"राजस्थान के निम्नलिखित संतों को कालक्रमानुसार व्यवस्थित करें :",sub:"(a) पीपा  (b) लालदास  (c) दादूदयाल  (d) धन्ना",opts:["(d), (a), (b), (c)","(a), (b), (c), (d)","(b), (c), (d), (a)","(c), (d), (a), (b)"],ans:0,sol:"धन्ना (1415) → पीपा (1425) → लालदास (1540) → दादूदयाल (1544) — सही कालक्रम।"},
+  {num:13,text:"सूची-I को सूची-II से सुमेलित करें :",sub:"सूची-I: (a) सिलिसेढ़ झील  (b) ऋषभदेव  (c) कुम्भलगढ़  (d) रणकपुर\nसूची-II: (i) उदयपुर  (ii) अलवर  (iii) पाली  (iv) राजसमंद",opts:["(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)","(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)","(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)","(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)"],ans:2,sol:"सिलिसेढ़ – अलवर, ऋषभदेव – उदयपुर, कुम्भलगढ़ – राजसमंद, रणकपुर – पाली।"},
+  {num:24,text:"अभिकथन A : राजस्थान के खनिज संसाधन विविध हैं तथा विभिन्न प्रदेशों में वितरित हैं।",sub:"कारण R : राजस्थान देश में कैल्साइट का अग्रणी उत्पादक है।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:2,sol:"राजस्थान खनिजों का अजायबघर है (A सही), कैल्साइट अग्रणी उत्पादक (R सही)। पर R, A का कारण नहीं — (C)।"},
+  {num:27,text:"साबरमती नदी के बारे में कौन से कथन सत्य हैं?",sub:"(a) प्रमुख पश्चिमवाही नदी  (b) पनम प्रमुख सहायक नदी  (c) उद्गम अरावली में  (d) लंबाई राजस्थान में गुजरात से अधिक",opts:["(c) और (d)","(a) और (b)","(a) और (c)","(b) और (d)"],ans:2,sol:"साबरमती पश्चिमवाही (a सही) है और उद्गम उदयपुर में अरावली से (c सही)। पनम सहायक नहीं (b गलत), गुजरात में लंबाई अधिक (d गलत)।"},
+  {num:38,text:"थॉर्नथवे के वर्गीकरण में चुरू, अजमेर, बूंदी, सवाई माधोपुर और टोंक किस जलवायु प्रदेश में हैं?",sub:"",opts:["DA'w","EA'd","CA'w","DB'w"],ans:0,sol:"थॉर्नथवेट के DA'w जलवायु प्रदेश में राजस्थान का मध्य-पूर्वी भाग — अजमेर, टोंक, बूंदी, सवाई माधोपुर आते हैं।"},
+  {num:39,text:"जल संरक्षण की परंपरागत विधियों को सुमेलित करें :",sub:"सूची-I: (a) बावड़ी  (b) जोहड़  (c) टांका  (d) कुण्ड\nसूची-II: (i) सीढ़ीकुएं  (ii) लघु मिट्टी के बांध  (iii) बेलनाकार भूमिगत गड्डे  (iv) तश्तरीनुमा",opts:["(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)","(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)","(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)","(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"],ans:2,sol:"बावड़ी = सीढ़ीनुमा कुएं, जोहड़ = मिट्टी के छोटे बांध, टांका = बेलनाकार गड्ढा, कुण्ड = तश्तरीनुमा संरचना।"},
+  {num:41,text:"राजस्थान की महत्वपूर्ण हस्तियों को सुमेलित करें :",sub:"सूची-I: (a) पीरू सिंह  (b) विजय सिंह पथिक  (c) कृपाल सिंह शेखावत  (d) अल्लाह जिलाई बाई\nसूची-II: (i) परमवीर चक्र  (ii) बिजोलिया आंदोलन  (iii) लोक गायक  (iv) ब्ल्यू पॉटरी",opts:["(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)","(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)","(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)","(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)"],ans:3,sol:"पीरू सिंह – परमवीर चक्र, पथिक – बिजोलिया आंदोलन, कृपाल सिंह – ब्ल्यू पॉटरी, अल्लाह जिलाई बाई – मांड लोक गायिका।"},
+  {num:51,text:"जनगणना 2011 के अनुसार जनजातीय आबादी के अवरोही क्रम में व्यवस्थित करें :",sub:"(a) उदयपुर  (b) बांसवाड़ा  (c) डूंगरपुर  (d) प्रतापगढ़",opts:["(d), (a), (b), (c)","(a), (b), (c), (d)","(b), (c), (d), (a)","(c), (d), (a), (b)"],ans:1,sol:"2011 जनगणना में ST जनसंख्या घटते क्रम में: उदयपुर > बांसवाड़ा > डूंगरपुर > प्रतापगढ़।"},
+  {num:52,text:"वन प्रबंधन के लिए राजस्थान को कितने वन्यजीव मंडलों में बांटा गया है?",sub:"",opts:["18","15","17","16"],ans:3,sol:"राजस्थान वन विभाग ने प्रशासनिक सुगमता के लिए राज्य को 16 वन्यजीव मंडलों (Wildlife Circles) में विभाजित किया है।"},
+  {num:53,text:"तापीय विद्युत परियोजनाओं को सुमेलित करें :",sub:"सूची-I: (a) सूरतगढ़  (b) छाबड़ा  (c) कालीसिंध  (d) गुरहा/गुढ़ा\nसूची-II: (i) झालावाड़  (ii) बीकानेर  (iii) गंगानगर  (iv) बारां",opts:["(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)","(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)","(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)","(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)"],ans:0,sol:"सूरतगढ़ – श्रीगंगानगर, छबड़ा – बारां, कालीसिंध – झालावाड़, गुढ़ा लिग्नाइट – बीकानेर।"},
+  {num:55,text:"राजस्थान में दुर्गों के संदर्भ में सही कथनों की पहचान करें :",sub:"(a) गिरि दुर्ग ऊंचे पर्वतों में  (b) सैन्य दुर्ग जहां सैनिक रहते हैं  (c) वन दुर्ग मैदानी क्षेत्र में अगम्य  (d) धान्वन दुर्ग चारों ओर जल से घिरा",opts:["(b) और (d)","(a) और (d)","(b) और (c)","(a) और (b)"],ans:3,sol:"(a) और (b) सत्य। (c) गलत — वन दुर्ग घने जंगल में होता है। (d) गलत — जल से घिरा = जल दुर्ग; धान्वन दुर्ग मरुस्थल में।"},
+  {num:57,text:"राजस्थान की एकमात्र सदानीरा / वर्षवाही नदी कौन सी है ?",sub:"",opts:["साबरमती","चंबल","लूणी","बाणगंगा"],ans:1,sol:"चर्मण्यवती (चंबल) राजस्थान की एकमात्र सदानीरा नदी है — वर्ष भर जल प्रवाहित रहता है।"},
+  {num:58,text:"केवलादेव घाना राष्ट्रीय उद्यान के बारे में कौन से कथन सत्य हैं?",sub:"(a) पक्षियों के स्वर्ग के रूप में जाना जाता है  (b) 1981 में पक्षी अभ्यारण्य घोषित  (c) विश्व विरासत स्थल भी है  (d) 1985 में रामसर स्थल",opts:["(a) और (c)","(a), (c) और (d)","(b), (c) और (d)","(a) और (d)"],ans:0,sol:"(a) पक्षियों का स्वर्ग — सत्य। (c) 1985 में UNESCO विश्व धरोहर — सत्य। (b) गलत — 1956 में अभ्यारण्य, 1981 में राष्ट्रीय उद्यान। (d) गलत — 1981 में रामसर साइट।"},
+  {num:60,text:"अभिकथन A : बेर के वृक्ष में अत्यधिक छंटाई की जाती है जो नई शाखाओं की वृध्दि सुगम करती है।",sub:"कारण R : राजस्थान में बेर की छंटाई का श्रेष्ठ समय दिसंबर से जनवरी है।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:3,sol:"बेर में प्रूनिंग आवश्यक है (A सही)। किन्तु राजस्थान में बेर छंटाई का सही समय मध्य अप्रैल से मई है — दिसंबर-जनवरी नहीं (R गलत)।"},
+  {num:61,text:"अभिकथन A : हुरड़ा सम्मेलन की अध्यक्षता जगत सिंह II द्वारा की गई थी।",sub:"कारण R : हुरड़ा सम्मेलन राजस्थान के विभिन्न शासकों के मध्य एकता का सफल प्रयास था।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:3,sol:"17 जुलाई 1734 — मराठों के विरुद्ध, अध्यक्षता महाराणा जगत सिंह II (A सही)। आपसी मतभेदों से सम्मेलन असफल रहा — R गलत।"},
+  {num:63,text:"अभिकथन A : राजस्थान में अधिकांश आधुनिक सूती वस्त्र मिलें सरकार की सहायता के बिना स्थापित हुईं।",sub:"कारण R : सूती वस्त्र राजस्थान का परंपरागत और प्राचीन उद्योग है।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:2,sol:"दोनों सत्य — मिलें निजी क्षेत्र से (A), सबसे प्राचीन उद्योग (R)। परन्तु R, A का कारण नहीं बनता — (C)।"},
+  {num:64,text:"टंगस्टन के बारे में कौन से कथन सत्य हैं?",sub:"(a) अति सामान्य खनिज, कोई रणनीतिक महत्ता नहीं  (b) वोलफ्रेमाइट अयस्क से प्राप्त  (c) ग्रेनाईट/पैगमेटाइट चट्टानों में  (d) मुख्य निक्षेप भीलवाड़ा और अलवर में",opts:["(c) और (d)","(a) और (b)","(a) और (d)","(b) और (c)"],ans:3,sol:"टंगस्टन सामरिक दृष्टि से अत्यंत महत्वपूर्ण (a गलत)। मुख्य भण्डार नागौर (डेगाना) व सिरोही में, अलवर/भीलवाड़ा नहीं (d गलत)। b और c सत्य।"},
+  {num:66,text:"राजस्थान के भौतिक प्रदेशों को दक्षिण-पूर्व से उत्तर-पश्चिम में व्यवस्थित करें :",sub:"(a) हाड़ौती पठार  (b) बनास मैदान  (c) अरावली पर्वतमाला  (d) पश्चिमी रेतीला मैदान",opts:["(d), (a), (b), (c)","(a), (b), (c), (d)","(b), (c), (d), (a)","(c), (d), (a), (b)"],ans:1,sol:"दक्षिण-पूर्व → उत्तर-पश्चिम: हाड़ौती पठार → बनास मैदान → अरावली → पश्चिमी रेतीला मैदान (थार)।"},
+  {num:73,text:"अभिकथन A : राजस्थान मेलों और पर्वों की भूमि है।",sub:"कारण R : प्रमुख मेलें — तीज, गणगौर, राजस्थान दिवस, पुष्कर मेला तथा ऊँट पर्व हैं।",opts:["A सही नहीं है लेकिन R सही है।","A और R दोनों सही हैं और R, A की सही व्याख्या है।","A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है।","A सही है लेकिन R सही नहीं है।"],ans:1,sol:"राजस्थान 'रंगीलो राजस्थान' — मेलों की भूमि (A सही)। R इसका प्रत्यक्ष प्रमाण व सही व्याख्या है — (B)।"},
+  {num:75,text:"राजस्थान का कौन सा जिला 'मिनी-नागपुर' कहलाता है ?",sub:"",opts:["झालावाड़","भीलवाड़ा","चित्तौड़","सवाई माधोपुर"],ans:0,sol:"संतरा उत्पादन में सर्वाधिक योगदान के कारण झालावाड़ को राजस्थान का 'मिनी-नागपुर' कहा जाता है।"},
+  {num:76,text:"कृषि जलवायु प्रदेशों को दक्षिण से उत्तर के क्रम में व्यवस्थित करें :",sub:"(a) अर्ध-शुष्क पूर्वी मैदान  (b) सिंचित उत्तरी-पश्चिमी मैदान  (c) आर्द्र दक्षिणी मैदान  (d) उप-आर्द्र दक्षिणी मैदान",opts:["(d), (a), (b), (c)","(a), (b), (c), (d)","(b), (c), (d), (a)","(c), (d), (a), (b)"],ans:3,sol:"दक्षिण→उत्तर: आर्द्र दक्षिणी (बांसवाड़ा) → उप-आर्द्र दक्षिणी (उदयपुर) → अर्ध-शुष्क पूर्वी (जयपुर) → सिंचित उत्तरी-पश्चिमी (गंगानगर)।"},
+  {num:84,text:"राजस्थान में आभूषण निर्माण के बारे में कौन से कथन सत्य हैं?",sub:"(a) जयपुर आभूषण के लिए विश्व प्रसिद्ध  (b) नाथद्वारा स्वर्ण आभूषणों के लिए  (c) महीन धातु तारों से बने आभूषण = तारकशी  (d) अलवर थेवा कला के लिए प्रसिद्ध",opts:["(b) और (c)","(b) और (d)","(a) और (c)","(a) और (d)"],ans:2,sol:"जयपुर – मीनाकारी/रत्न आभूषण (a सही)। तारकशी – नाथद्वारा की चांदी के तारों की कला (c सही)। नाथद्वारा स्वर्ण नहीं (b गलत), थेवा कला – प्रतापगढ़ की है (d गलत)।"},
+  {num:85,text:"ऐतिहासिक घटनाओं को कालक्रमानुसार व्यवस्थित करें :",sub:"(a) तुंगा का युद्ध  (b) बगरू का युद्ध  (c) हुरड़ा सम्मेलन  (d) औरंगजेब की मृत्यु",opts:["(d), (c), (b), (a)","(c), (d), (a), (b)","(d), (c), (a), (b)","(c), (d), (b), (a)"],ans:0,sol:"औरंगजेब मृत्यु 1707 → हुरड़ा सम्मेलन 1734 → बगरू युद्ध 1748 → तुंगा युद्ध 1787।"}
+];
+
+var answers=new Array(questions.length).fill(-1);
+var submitted=false;
+var studentName='';
+var timerInterval=null;
+var totalSec=30*60;
+var timeLeft=totalSec;
+var leaderboard=[];
+
+try{ leaderboard=JSON.parse(sessionStorage.getItem('raj_lb')||'[]'); }catch(e){ leaderboard=[]; }
+
+function startTest(){
+  var n=document.getElementById('sName').value.trim();
+  if(!n){ alert('कृपया अपना नाम दर्ज करें!'); return; }
+  studentName=n;
+  document.getElementById('tName').textContent=studentName;
+  document.getElementById('pg-start').style.display='none';
+  document.getElementById('pg-test').style.display='block';
+  renderQs();
+  startTimer();
+}
+
+function renderQs(){
+  var c=document.getElementById('qWrap');
+  c.innerHTML='';
+  var L=['A','B','C','D'];
+  questions.forEach(function(q,qi){
+    var d=document.createElement('div');
+    d.className='qcard';
+    d.id='qcard'+qi;
+    var oh='<div class="opts">';
+    q.opts.forEach(function(o,oi){
+      oh+='<button class="obtn" id="o'+qi+'_'+oi+'" onclick="selAns('+qi+','+oi+')">'
+        +'<span class="olbl">'+L[oi]+'</span><span>'+o+'</span></button>';
+    });
+    oh+='</div>';
+    d.innerHTML='<div class="qhdr"><span class="qnum">प्र. '+q.num+'</span>'
+      +'<span class="qtxt">'+q.text+'</span></div>'
+      +(q.sub?'<div class="qsub">'+q.sub.replace(/\n/g,'<br>')+'</div>':'')
+      +oh
+      +'<div class="solbox" id="sol'+qi+'"><div class="solhdr">💡 व्याख्या</div>'+q.sol+'</div>';
+    c.appendChild(d);
+  });
+}
+
+function selAns(qi,oi){
+  if(submitted) return;
+  answers[qi]=oi;
+  for(var i=0;i<4;i++){
+    var b=document.getElementById('o'+qi+'_'+i);
+    if(b) b.className='obtn'+(i===oi?' sel':'');
+  }
+  var done=answers.filter(function(a){return a!==-1;}).length;
+  document.getElementById('pTxt').textContent=done+' / '+questions.length+' उत्तर दिए';
+  document.getElementById('pFill').style.width=(done/questions.length*100)+'%';
+}
+
+function startTimer(){
+  timerInterval=setInterval(function(){
+    timeLeft--;
+    var m=Math.floor(timeLeft/60);
+    var s=timeLeft%60;
+    var disp=document.getElementById('tDisp');
+    disp.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    if(timeLeft<=300) disp.className='tdisp warn';
+    if(timeLeft<=0){ clearInterval(timerInterval); submitTest(); }
+  },1000);
+}
+
+function submitTest(){
+  if(submitted) return;
+  submitted=true;
+  clearInterval(timerInterval);
+  var sb=document.getElementById('subBtn');
+  if(sb) sb.disabled=true;
+
+  var correct=0,wrong=0,skip=0;
+  answers.forEach(function(a,i){
+    if(a===-1) skip++;
+    else if(a===questions[i].ans) correct++;
+    else wrong++;
+  });
+
+  var entry={name:studentName,correct:correct,wrong:wrong,skip:skip,pct:Math.round(correct/questions.length*100)};
+  leaderboard.push(entry);
+  leaderboard.sort(function(a,b){return b.correct-a.correct;});
+  try{ sessionStorage.setItem('raj_lb',JSON.stringify(leaderboard.slice(0,20))); }catch(e){}
+
+  var myRank=1;
+  for(var i=0;i<leaderboard.length;i++){
+    if(leaderboard[i].name===studentName && leaderboard[i].correct===correct){ myRank=i+1; break; }
+  }
+
+  document.getElementById('pg-test').style.display='none';
+  document.getElementById('pg-result').style.display='block';
+  document.getElementById('rName').textContent='🎓 '+studentName;
+  document.getElementById('rScore').textContent=correct;
+  document.getElementById('rC').textContent=correct;
+  document.getElementById('rW').textContent=wrong;
+  document.getElementById('rS').textContent=skip;
+
+  var pct=Math.round(correct/questions.length*100);
+  var g=document.getElementById('rGrade');
+  if(pct>=80){g.textContent='🏅 उत्कृष्ट (Excellent)';g.style.background='#E8F5EE';g.style.color='#1B7A3E';}
+  else if(pct>=60){g.textContent='👍 अच्छा (Good)';g.style.background='#FFF3E8';g.style.color='#E85D00';}
+  else if(pct>=40){g.textContent='📚 औसत (Average)';g.style.background='#FFF9E8';g.style.color='#B8960C';}
+  else{g.textContent='⚠️ और अभ्यास करें';g.style.background='#FDEAEA';g.style.color='#C0392B';}
+
+  var medals=['🥇','🥈','🥉'];
+  document.getElementById('rRank').textContent=(myRank<=3?medals[myRank-1]:'🏆')+' रैंक: #'+myRank+' ('+pct+'%)';
+
+  var lbBox=document.getElementById('lbBox');
+  lbBox.style.display='block';
+  var lbList=document.getElementById('lbList');
+  lbList.innerHTML='';
+  leaderboard.slice(0,10).forEach(function(e,i){
+    var row=document.createElement('div');
+    var isCur=(e.name===studentName && e.correct===correct);
+    row.className='lbrow'+(isCur?' cur':'');
+    var rk=i===0?'g':i===1?'s':i===2?'b':'o';
+    row.innerHTML='<div class="lbrk '+rk+'">'+(i<3?medals[i]:'#'+(i+1))+'</div>'
+      +'<div class="lbnm">'+e.name+(isCur?' 👈':'')+'</div>'
+      +'<div style="text-align:right"><div class="lbsc">'+e.correct+'/26</div><div class="lbpct">'+e.pct+'%</div></div>';
+    lbList.appendChild(row);
+  });
+}
+
+function showSolutions(){
+  var area=document.getElementById('solArea');
+  area.style.display='block';
+  var wrap=document.getElementById('solWrap');
+  wrap.innerHTML='';
+  var L=['A','B','C','D'];
+  questions.forEach(function(q,qi){
+    var myA=answers[qi];
+    var d=document.createElement('div');
+    d.className='qcard';
+    var oh='<div class="opts">';
+    q.opts.forEach(function(o,oi){
+      var cls='obtn';
+      var icon='';
+      if(oi===q.ans){cls+=' ok';icon=' ✅';}
+      else if(oi===myA && myA!==q.ans){cls+=' no';icon=' ❌';}
+      oh+='<button class="'+cls+'" disabled>'
+        +'<span class="olbl">'+L[oi]+'</span><span>'+o+icon+'</span></button>';
+    });
+    oh+='</div>';
+    d.innerHTML='<div class="qhdr"><span class="qnum">प्र. '+q.num+'</span>'
+      +'<span class="qtxt">'+q.text+'</span></div>'
+      +(q.sub?'<div class="qsub">'+q.sub.replace(/\n/g,'<br>')+'</div>':'')
+      +oh
+      +'<div class="solbox show"><div class="solhdr">💡 व्याख्या</div>'+q.sol+'</div>';
+    wrap.appendChild(d);
+  });
+  area.scrollIntoView({behavior:'smooth'});
+}
+
+function restartTest(){
+  answers=new Array(questions.length).fill(-1);
+  submitted=false;
+  timeLeft=totalSec;
+  studentName='';
+  clearInterval(timerInterval);
+  document.getElementById('sName').value='';
+  document.getElementById('pg-result').style.display='none';
+  document.getElementById('solArea').style.display='none';
+  document.getElementById('pg-start').style.display='block';
+  document.getElementById('tDisp').textContent='30:00';
+  document.getElementById('tDisp').className='tdisp';
+  document.getElementById('pFill').style.width='100%';
+  document.getElementById('pTxt').textContent='0 / 26 उत्तर दिए';
+}
+</script>
+</body>
+</html>
